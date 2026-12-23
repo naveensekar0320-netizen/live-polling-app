@@ -129,4 +129,62 @@ export default function Dashboard() {
 
         <button
           onClick={logout}
-          className="flex items-center gap-1.5 text-xs font-medium text-white/70 hover:text-white bg-white
+          className="flex items-center gap-1.5 text-xs font-medium text-white/70 hover:text-white bg-white/[0.06] hover:bg-white/[0.12] px-3.5 py-1.5 rounded-full transition"
+        >
+          <LogOut className="w-3.5 h-3.5" />
+          Sign Out
+        </button>
+      </div>
+
+      <div className="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-5 gap-6">
+        {/* Create New Poll Card */}
+        <div className="lg:col-span-3 bg-white/[0.03] backdrop-blur-2xl border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl">
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center gap-2">
+              <span className="w-3 h-3 rounded-full bg-[#FF5F56]" />
+              <span className="w-3 h-3 rounded-full bg-[#FFBD2E]" />
+              <span className="w-3 h-3 rounded-full bg-[#27C93F]" />
+            </div>
+            <span className="text-[11px] font-medium tracking-wider uppercase text-white/40 bg-white/[0.05] px-3 py-1 rounded-full border border-white/10">
+              New Live Poll
+            </span>
+          </div>
+
+          <h2 className="text-2xl font-bold tracking-tight mb-1">Launch a Poll</h2>
+          <p className="text-sm text-white/50 mb-6">
+            Create a room and share the link for instant WebSocket voting.
+          </p>
+
+          {error && (
+            <div className="mb-4 px-4 py-3 rounded-2xl bg-red-500/15 border border-red-500/30 text-red-300 text-sm">
+              {error}
+            </div>
+          )}
+
+          <form onSubmit={handleCreatePoll} className="space-y-4">
+            <div>
+              <label className="block text-xs font-medium text-white/60 mb-2">
+                Poll Question
+              </label>
+              <input
+                type="text"
+                value={question}
+                onChange={(e) => setQuestion(e.target.value)}
+                placeholder="e.g., Which programming language do you prefer?"
+                className="w-full bg-white/[0.05] border border-white/10 focus:border-[#0A84FF] rounded-2xl px-4 py-3 text-sm text-white placeholder-white/30 outline-none transition"
+              />
+            </div>
+
+            <div className="space-y-2.5">
+              <label className="block text-xs font-medium text-white/60">
+                Options
+              </label>
+              {options.map((opt, idx) => (
+                <div key={idx} className="flex items-center gap-2">
+                  <span className="w-7 h-7 rounded-full bg-white/[0.07] border border-white/10 flex items-center justify-center text-xs font-semibold text-white/60 shrink-0">
+                    {String.fromCharCode(65 + idx)}
+                  </span>
+                  <input
+                    type="text"
+                    value={opt}
+                    
